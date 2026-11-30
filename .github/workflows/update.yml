@@ -1,0 +1,35 @@
+name: Update
+
+# Takes the formula of petiole's latest release, which the release writes
+# with its checksums, from the release itself: public, so no credential of
+# another repository is needed. Each hour, and by hand.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  petiole:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The latest release's formula
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo petiolepro/petiole-cli --pattern petiole.rb --dir "$RUNNER_TEMP" --clobber
+          mkdir -p Formula
+          if cmp -s "$RUNNER_TEMP/petiole.rb" Formula/petiole.rb; then
+            echo "Formula/petiole.rb is the latest release's."
+            exit 0
+          fi
+          cp "$RUNNER_TEMP/petiole.rb" Formula/petiole.rb
+          version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/petiole.rb)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/petiole.rb
+          git commit -m "petiole $version"
+          git push
