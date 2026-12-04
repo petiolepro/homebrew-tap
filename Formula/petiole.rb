@@ -1,29 +1,29 @@
-# Written by tools/release for v0.7.0. Do not change it by hand.
+# Written by tools/release for v0.8.0. Do not change it by hand.
 class Petiole < Formula
   desc "Measure plants in photos with the Petiole API"
   homepage "https://github.com/petiolepro/petiole-cli"
-  version "0.7.0"
+  version "0.8.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/petiolepro/petiole-cli/releases/download/v0.7.0/petiole_0.7.0_darwin_arm64.tar.gz"
-      sha256 "d1dab90140f8079157d748f1f981d30457e5debe169fddd941bd488f449f3d03"
+      url "https://github.com/petiolepro/petiole-cli/releases/download/v0.8.0/petiole_0.8.0_darwin_arm64.tar.gz"
+      sha256 "d5a4d4451c7519fd530bfbe260c172d22cfa5e1ec0b0c4440e541e9b5bcfc679"
     end
     on_intel do
-      url "https://github.com/petiolepro/petiole-cli/releases/download/v0.7.0/petiole_0.7.0_darwin_amd64.tar.gz"
-      sha256 "913ce59503f776465568341d3dadd097742cdc63e1628f2a957d7058bca13847"
+      url "https://github.com/petiolepro/petiole-cli/releases/download/v0.8.0/petiole_0.8.0_darwin_amd64.tar.gz"
+      sha256 "58a86f36ffeedbdd789593e7e51c877d0d75fa6bc9636e91fcbe5952d6d44ca3"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/petiolepro/petiole-cli/releases/download/v0.7.0/petiole_0.7.0_linux_arm64.tar.gz"
-      sha256 "66ab9ce922410698c83527dda9bb6948421e02255a0dcbf648aab61b9811c57f"
+      url "https://github.com/petiolepro/petiole-cli/releases/download/v0.8.0/petiole_0.8.0_linux_arm64.tar.gz"
+      sha256 "dbacb68d4f4ccfbfebcbeb8e4463e6d5f811e262f6317b3092188c86e5401571"
     end
     on_intel do
-      url "https://github.com/petiolepro/petiole-cli/releases/download/v0.7.0/petiole_0.7.0_linux_amd64.tar.gz"
-      sha256 "bdd543791fb9b57dbd76bbb2529ed9a1ae070a11bf6630124b1a7bf970fe9a18"
+      url "https://github.com/petiolepro/petiole-cli/releases/download/v0.8.0/petiole_0.8.0_linux_amd64.tar.gz"
+      sha256 "a5355f576e51914aaecc81649cd0345682bb1208ea3ab770f771b21e385831ec"
     end
   end
 
@@ -33,6 +33,6 @@ class Petiole < Formula
   end
 
   test do
-    assert_match "petiole 0.7.0", shell_output("#{bin}/petiole version")
+    assert_match "petiole 0.8.0", shell_output("#{bin}/petiole version")
   end
 end
